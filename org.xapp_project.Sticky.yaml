@@ -1,0 +1,65 @@
+app-id: org.xapp_project.Sticky
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: sticky
+rename-desktop-file: sticky.desktop
+rename-icon: sticky
+copy-icon: true
+finish-args:
+  - --socket=x11
+  - --share=ipc
+  - --device=dri
+  - --own-name=org.x.StatusIcon.sticky
+  - --talk-name=org.x.StatusIconMonitor.*
+cleanup:
+  - /bin/xsi-replace-adwaita-symbolic
+  - /include
+  - /lib/pkgconfig
+  - /share/gir-1.0
+  - /share/glade
+modules:
+  # XApp libraries and icons
+  - modules/xapp.yaml
+
+  # Other dependencies
+  - name: gspell
+    buildsystem: meson
+    config-opts:
+      - -Dgobject_introspection=true
+      # Disable unneeded options
+      - -Dgspell_app=false
+      - -Dvapi=false
+      - -Dgtk_doc=false
+      - -Dtests=false
+      - -Dinstall_tests=false
+    license-files:
+      - LICENSES/LGPL-2.1-or-later.txt
+    sources:
+      - type: git
+        url: https://github.com/GNOME/gspell.git
+        tag: 1.14.6
+        commit: d4c6cfdbb201d991e7121be75523e1b706cf0b3c
+        x-checker-data:
+          is-main-source: true
+          type: git
+          tag-pattern: ^([\d.]+)$
+
+  - name: sticky
+    buildsystem: meson
+    license-files:
+      - COPYING
+    sources:
+      - type: git
+        url: https://github.com/linuxmint/sticky.git
+        tag: 1.36
+        commit: 92f1e788a4e1d7b028a2beb8c53f5601f2945c76
+        x-checker-data:
+          is-main-source: true
+          type: git
+          tag-pattern: ^([\d.]+)$
+      - type: patch
+        path: patches/flatpak-fixes.patch
+        # Should be upstream
+      - type: file
+        path: org.xapp_project.Sticky.metainfo.xml

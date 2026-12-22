@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.xapp_project.sticky</id>
+
+  <name>Sticky</name>
+  <summary>A sticky notes app for the linux desktop</summary>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+
+  <description>
+    <p>
+      Sticky is a note-taking app for the Linux desktop that simulates traditional &quot;sticky note&quot; style stationery on your desktop. Some of its features include basic text formatting (bold, italics, monospaced, etc.), spell-checking, a tray icon for controlling note visibility, color notes, manual and automatic backups, and a manager to organize your notes into groups. Sticky is written in Python, and uses the GTK3 toolkit
+    </p>
+  </description>
+
+  <launchable type="desktop-id">org.xapp_project.sticky.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://camo.githubusercontent.com/100f7e07cc240318154720a13fa4172a5e6342d0419a70cab599c6e8adf2756f/68747470733a2f2f6c696e75786d696e742e636f6d2f70696374757265732f73637265656e73686f74732f756d612f737469636b792e706e67</image>
+    </screenshot>
+  </screenshots>
+</component>

@@ -1,0 +1,107 @@
+From bc8ba7ece51824aba44c73062ae9b04f01b466de Mon Sep 17 00:00:00 2001
+From: Punio <PunioPuni@protonmail.com>
+Date: Tue, 22 Dec 2026 16:50:21 -0500
+Subject: [PATCH] Flatpak fixes
+
+- Use org.xapp_project.Sticky as application id
+- Change hardcoded paths to /app
+---
+ data/meson.build                                       |  4 ++--
+ ...y.service.in => org.xapp_project.Sticky.service.in} |  2 +-
+ usr/bin/sticky                                         |  2 +-
+ usr/lib/sticky/manager.py                              |  2 +-
+ usr/lib/sticky/sticky.py                               | 10 +++++-----
+ usr/share/glib-2.0/schemas/org.x.sticky.gschema.xml    |  2 +-
+ 6 files changed, 11 insertions(+), 11 deletions(-)
+ rename data/{org.x.sticky.service.in => org.xapp_project.Sticky.service.in} (56%)
+
+diff --git a/data/meson.build b/data/meson.build
+index 32b10ef..5258d22 100644
+--- a/data/meson.build
++++ b/data/meson.build
+@@ -2,8 +2,8 @@ service_conf = configuration_data()
+ service_conf.set('bindir', prefix / bindir)
+
+ configure_file(
+-    input: 'org.x.sticky.service.in',
+-    output: 'org.x.sticky.service',
++    input: 'org.xapp_project.Sticky.service.in',
++    output: 'org.xapp_project.Sticky.service',
+     configuration: service_conf,
+     install_dir: datadir / 'dbus-1' / 'services',
+ )
+diff --git a/data/org.x.sticky.service.in b/data/org.xapp_project.Sticky.service.in
+similarity index 56%
+rename from data/org.x.sticky.service.in
+rename to data/org.xapp_project.Sticky.service.in
+index 250c3ff..b190efa 100644
+--- a/data/org.x.sticky.service.in
++++ b/data/org.xapp_project.Sticky.service.in
+@@ -1,3 +1,3 @@
+ [D-BUS Service]
+-Name=org.x.sticky
++Name=org.xapp_project.Sticky
+ Exec=@bindir@/sticky
+diff --git a/usr/bin/sticky b/usr/bin/sticky
+index 504bd1f..c0f16cd 100755
+--- a/usr/bin/sticky
++++ b/usr/bin/sticky
+@@ -1,4 +1,4 @@
+ #!/bin/bash
+
+ export GDK_BACKEND="x11"
+-/usr/lib/sticky/sticky.py $*
++/app/lib/sticky/sticky.py $*
+diff --git a/usr/lib/sticky/manager.py b/usr/lib/sticky/manager.py
+index c28e789..c76efbe 100644
+--- a/usr/lib/sticky/manager.py
++++ b/usr/lib/sticky/manager.py
+@@ -235,7 +235,7 @@ class NotesManager(object):
+
+         self.builder = Gtk.Builder()
+         self.builder.set_translation_domain("sticky")
+-        self.builder.add_from_file('/usr/share/sticky/manager.ui')
++        self.builder.add_from_file('/app/share/sticky/manager.ui')
+
+         self.window = self.builder.get_object('main_window')
+         self.group_list = self.builder.get_object('group_list')
+diff --git a/usr/lib/sticky/sticky.py b/usr/lib/sticky/sticky.py
+index a409e0f..0a962a8 100755
+--- a/usr/lib/sticky/sticky.py
++++ b/usr/lib/sticky/sticky.py
+@@ -19,15 +19,15 @@ from common import FileHandler, HoverBox, prompt, confirm
+ from util import gnote_to_internal_format
+
+ import gettext
+-gettext.install("sticky", "/usr/share/locale", names="ngettext")
++gettext.install("sticky", "/app/share/locale", names="ngettext")
+
+-APPLICATION_ID = 'org.x.sticky'
+-STYLE_SHEET_PATH = '/usr/share/sticky/sticky.css'
+-SCHEMA = 'org.x.sticky'
++APPLICATION_ID = 'org.xapp_project.Sticky'
++STYLE_SHEET_PATH = '/app/share/sticky/sticky.css'
++SCHEMA = 'org.xapp_project.Sticky'
+ DBUS_PATH = '/org/x/sticky'
+ DBUS_INTERFACE_XML = '''
+ <node>
+-  <interface name='org.x.sticky'>
++  <interface name='org.xapp_project.Sticky'>
+     <method name='ShowNotes'>
+     </method>
+     <method name='NewNote'>
+diff --git a/usr/share/glib-2.0/schemas/org.x.sticky.gschema.xml b/usr/share/glib-2.0/schemas/org.x.sticky.gschema.xml
+index 73fb2eb..ed7438e 100644
+--- a/usr/share/glib-2.0/schemas/org.x.sticky.gschema.xml
++++ b/usr/share/glib-2.0/schemas/org.x.sticky.gschema.xml
+@@ -2,7 +2,7 @@
+
+ <schemalist>
+
+-  <schema path="/org/x/sticky/" id="org.x.sticky">
++  <schema path="/org/x/sticky/" id="org.xapp_project.Sticky">
+
+     <key name='default-height' type='u'>
+       <default>200</default>
+--
+2.53.0
