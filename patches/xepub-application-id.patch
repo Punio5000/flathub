@@ -1,0 +1,25 @@
+From 793e88f68cd523d5c0c9c9c007dc07900c840659 Mon Sep 17 00:00:00 2001
+From: Punio <PunioPuni@protonmail.com>
+Date: Tue, 22 Dec 2026 15:34:10 -0500
+Subject: [PATCH] Change application id to org.xapp_project.Xepub
+
+---
+ xepub/main.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/xepub/main.py b/xepub/main.py
+index 118e1d0..653b40a 100644
+--- a/xepub/main.py
++++ b/xepub/main.py
+@@ -10,7 +10,7 @@ from xapp.util import l10n
+ from window import ReaderWindow
+ from setproctitle import setproctitle
+ 
+-APP_ID = "org.x.Xepub"
++APP_ID = "org.xapp_project.Xepub"
+ _ = l10n("xepub")
+ 
+ 
+-- 
+2.53.0
+

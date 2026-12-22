@@ -1,0 +1,41 @@
+app-id: org.xapp_project.Xepub
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: xepub
+rename-desktop-file: org.x.Xepub.desktop
+rename-icon: xepub
+copy-icon: true
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+cleanup:
+  - /bin/xsi-replace-adwaita-symbolic
+  - /include
+  - /lib/pkgconfig
+  - /share/gir-1.0
+  - /share/glade
+modules:
+  # XApp libraries and icons
+  - modules/xapp.yaml
+
+  # Other dependencies
+  - modules/python3-setproctitle.yaml
+
+  - name: xepub
+    buildsystem: meson
+    license-files:
+      - LICENSES/GPL-3.0.txt
+    sources:
+      - type: git
+        url: https://github.com/xapp-project/xepub.git
+        tag: 1.0.9
+        commit: f8f6ae39e07eb008f11546008e14816c5d05c17d
+        x-checker-data:
+          is-main-source: true
+          type: git
+          tag-pattern: ^([\d.]+)$
+      - type: patch
+        path: patches/xepub-application-id.patch
